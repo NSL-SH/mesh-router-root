@@ -53,7 +53,6 @@ Mesh Router enables secure, distributed routing of traffic between public server
 | [**mesh-router-gateway**](./mesh-router-gateway) | OpenResty reverse proxy gateway for wildcard domain routing | [README](./mesh-router-gateway/README.md) |
 | [**mesh-router-tunnel**](./mesh-router-tunnel) | WireGuard-based VPN tunneling for NAT traversal | [README](./mesh-router-tunnel/README.md) |
 | [**mesh-router-agent**](./mesh-router-agent) | Lightweight agent for direct IP registration | [README](./mesh-router-agent/README.md) |
-| [**mesh-dashboard**](./mesh-dashboard) | Web dashboard for mesh network management | [README](./mesh-dashboard/README.md) |
 | [**mesh-router-nameserver**](./mesh-router-nameserver) | Authoritative DNS for the `nsl.sh` zone | [README](./mesh-router-nameserver/README.md) |
 | [**mesh-router-perf**](./mesh-router-perf) | Performance testing service | [README](./mesh-router-perf/README.md) |
 
