@@ -98,7 +98,7 @@ Agent                           Backend                         Redis
 | **mesh-router-backend** | Domain/route registry, route validation | Express.js, Firebase, Redis |
 | **mesh-router-tunnel** | WireGuard VPN for NAT traversal | TypeScript, WireGuard |
 | **mesh-router-agent** | IP + domain route registration | TypeScript |
-| **mesh-dashboard** | User management UI | Next.js 14, React Admin |
+| **mesh-dashboard** | User management UI (being retired; no longer a submodule here, repo `NSL-SH/mesh-dashboard`) | Next.js 14, React Admin |
 | **mesh-router-nameserver** | Authoritative DNS for the zones | PowerDNS |
 
 ## Data Flows

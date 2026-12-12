@@ -13,9 +13,6 @@
 [submodule "mesh-router-template-root"]
 	path = mesh-router-template-root
 	url = https://github.com/NSL-SH/mesh-router-template-root.git
-[submodule "mesh-dashboard"]
-	path = mesh-dashboard
-	url = https://github.com/NSL-SH/mesh-dashboard.git
 [submodule "mesh-router-caddy"]
 	path = mesh-router-caddy
 	url = https://github.com/NSL-SH/mesh-router-caddy.git
