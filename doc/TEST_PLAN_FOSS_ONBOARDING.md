@@ -2,7 +2,7 @@
 
 Manual test of the first-install path a self-hoster follows: an nsl.sh account and a blank
 VPS, nothing else. Scope is `mesh-router-template-root/install.sh` and the self-check it hands
-off to, as served by `https://nsl.sh/dashboard/install.sh`.
+off to, as served by `https://nsl.sh/manage/install.sh`.
 
 ## Inputs
 
@@ -23,7 +23,7 @@ Out of scope: Windows (`install.ps1`), `--local`, migration between boxes, the m
 | 0.1 | `cat /etc/os-release` | Debian 13 (trixie) |
 | 0.2 | `command -v docker`; `ls /DATA` | Neither exists — a genuinely blank box |
 | 0.3 | `curl -s https://nsl.sh/router/api/resolve/v2/$N` | Domain known to the backend, no routes yet (or stale ones) |
-| 0.4 | `curl -fsSL https://nsl.sh/dashboard/install.sh` vs `mesh-router-template-root/install.sh` | Same script (ignoring line endings) — we test what users get |
+| 0.4 | `curl -fsSL https://nsl.sh/manage/install.sh` vs `mesh-router-template-root/install.sh` | Same script (ignoring line endings) — we test what users get |
 
 ## 1. Argument validation (before anything is written)
 
@@ -105,7 +105,7 @@ Run from a machine other than the VPS.
 
 | # | Check | Expected |
 |---|---|---|
-| 7.1 | `curl -fsSL https://nsl.sh/dashboard/uninstall.sh \| bash -s -- --yes` | Stacks + volumes removed, cron entry and logrotate file gone, `$M/.env` gone |
+| 7.1 | `curl -fsSL https://nsl.sh/manage/uninstall.sh \| bash -s -- --yes` | Stacks + volumes removed, cron entry and logrotate file gone, `$M/.env` gone |
 | 7.2 | `docker ps -a`; `crontab -l` | No platform containers; no self-check entry |
 | 7.3 | Re-run the dashboard install with `--yes` (non-interactive, no credentials) | Completes; summary says **NOT CLAIMED YET** with the claim command; Dex not running; `https://$D` sign-in page says sign-in unavailable |
 | 7.4 | `printf '%s' '<pw>' \| $M/scripts/tools/authelia-user-manager.sh claim <user>` | Account enabled, Dex starts, browser login (5.1–5.3) works |
