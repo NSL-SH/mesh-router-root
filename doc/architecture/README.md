@@ -95,10 +95,9 @@ Agent                           Backend                         Redis
 | Component | Purpose | Technology |
 |-----------|---------|------------|
 | **mesh-router-gateway** | Public edge: TLS termination, resolution, proxy to the box | OpenResty (Nginx + Lua) |
-| **mesh-router-backend** | Domain/route registry, route validation | Express.js, Firebase, Redis |
+| **mesh-router-backend** | Domain/route registry, route validation | Express.js, MongoDB, Redis |
 | **mesh-router-tunnel** | WireGuard VPN for NAT traversal | TypeScript, WireGuard |
 | **mesh-router-agent** | IP + domain route registration | TypeScript |
-| **mesh-dashboard** | User management UI (being retired; no longer a submodule here, repo `NSL-SH/mesh-dashboard`) | Next.js 14, React Admin |
 | **mesh-router-nameserver** | Authoritative DNS for the zones | PowerDNS |
 
 ## Data Flows
@@ -106,13 +105,11 @@ Agent                           Backend                         Redis
 ### Registration Flow
 
 ```
-mesh-dashboard ─── Firebase Auth ───► Firebase
-       │
-       │ (user registers domain)
-       ▼
-mesh-router-backend ───► Firestore (domain data)
-                    ───► Redis (route cache)
+service caller ─── POST /domain (service key) ───► mesh-router-backend ───► MongoDB (domain data)
+                                                                      ───► Redis (route cache)
 ```
+
+The user-facing mesh-dashboard (Firebase sign-up) is retired; nothing registers a domain with a Firebase token any more (backend 3.0.0).
 
 ### Route Registration Flow
 
